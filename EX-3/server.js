@@ -1,11 +1,14 @@
 // server.js
-const http = require('http');
+import fs from 'node:fs'
+import http from 'node:http'
+
 
 const server = http.createServer((req, res) => {
     const url = req.url;
     const method = req.method;
 
     console.log(`Received ${method} request for ${url}`);
+
 
     if (url === '/' && method === 'GET') {
         res.writeHead(200, { 'Content-Type': 'text/plain' });
@@ -25,6 +28,15 @@ const server = http.createServer((req, res) => {
 
     if (url === '/contact' && method === 'POST') {
         // Implement form submission handling
+        let body = "";
+        req.on('data', chunk => {
+            body += chunk.toString()
+        });
+        
+        req.on('end', () => {
+            fs.appendFileSync('./submissions.txt', `${body.split('=')[1]}\n`);
+            return res.end(`{success: true}`);
+        });
     }
 
     else {
