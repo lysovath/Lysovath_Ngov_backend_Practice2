@@ -7,51 +7,57 @@ const server = http.createServer((req, res) => {
 
     console.log(`Received ${method} request for ${url}`);
 
-    if (url === '/' && method === 'GET') {
-        res.writeHead(200, { 'Content-Type': 'text/html' });
-        return res.end(`
-            <html>
-                <head><title>Home</title></head>
-                <body>
-                    <h1>Welcome to the Home Page</h1>
-                    <p>This is a simple Node.js server.</p>
-                </body>
-            </html>
-        `);
-    } else if (url === '/about' && method === 'GET'){
-        res.writeHead(200, { 'Content-Type': 'text/html'});
-        return res.end(`
-            <html>
-                <p><strong>About us: </strong>at CADT, we love node.js!</p>
-            </html>
-            `)
-    } else if(url === '/contact-us' && method === 'GET'){
-        res.writeHead(200, {'Content-Type': 'text/html'});
-        return res.end(`
-            <html>
-                <h1>You can reach us via email...</h1>
-            </html>
-            `)
-    } else if(url === '/products' && method === 'GET'){
-        res.writeHead(200, {'Content-Type': 'text/html'});
-        return res.end(
-            `
-            <html>
-                <p>Buy <strong>one</strong> get <strong>one!</strong></p>
-            </html>
-            `
-        )
-    } else if(url === '/projects' && method === 'GET'){
-        res.writeHead(200, {'Content-Type': 'text/html'});
-        return res.end(
-            `
-            <html>
-                <h1>Here are our awesome projects</h1>
-            </html>
-            `
-        )
-    }
-    else {
+    if (method === 'GET') {
+        switch (url) {
+            case '/':
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                return res.end(`
+                    <html>
+                        <head><title>Home</title></head>
+                        <body>
+                            <h1>Welcome to the Home Page</h1>
+                            <p>This is a simple Node.js server.</p>
+                        </body>
+                    </html>
+                `);
+
+            case '/about':
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                return res.end(`
+                    <html>
+                        <p><strong>About us: </strong>at CADT, we love node.js!</p>
+                    </html>
+                `);
+
+            case '/contact-us':
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                return res.end(`
+                    <html>
+                        <h1>You can reach us via email...</h1>
+                    </html>
+                `);
+
+            case '/products':
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                return res.end(`
+                    <html>
+                        <p>Buy <strong>one</strong> get <strong>one!</strong></p>
+                    </html>
+                `);
+
+            case '/projects':
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                return res.end(`
+                    <html>
+                        <h1>Here are our awesome projects</h1>
+                    </html>
+                `);
+
+            default:
+                res.writeHead(404, { 'Content-Type': 'text/plain' });
+                return res.end('404 Not Found');
+        }
+    } else {
         res.writeHead(404, { 'Content-Type': 'text/plain' });
         return res.end('404 Not Found');
     }
